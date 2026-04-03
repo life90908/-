@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT CLUB - Tech Tips</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Cairo:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cyber-blue: #00d4ff;
+            --neon-green: #39ff14;
+            --dark-bg: #0a0a0b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Fira Code', 'Cairo', monospace;
+            /* تغيير الارتفاع ليسمح بالتمرير في الشاشات الصغيرة */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* منع الارتجاج الأفقي والسماح بالتمرير العمودي */
+            overflow-x: hidden;
+            overflow-y: auto;
+            background-color: var(--dark-bg);
+            color: rgb(141, 186, 254);
+            text-shadow: 1px 1px 3px rgba(0, 252, 252, 0.3);
+            padding: 20px;
+        }
+
+        /* الفيديو كخلفية ثابتة */
+        #bg-video {
+            position: fixed;
+            right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            z-index: -1;
+            filter: brightness(0.4); /* تقليل الإضاءة لبروز النصوص */
+            object-fit: cover;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 { 
+            font-size: clamp(1.8rem, 8vw, 2.5rem); 
+            margin-bottom: 10px; 
+            color: var(--cyber-blue);
+        }
+
+        p { margin-bottom: 20px; opacity: 0.8; font-size: 1rem; }
+
+        /* حاوية الأزرار - عمود واحد للجوال وعمودين للشاشات الكبيرة */
+        .btn-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        @media (min-width: 600px) {
+            .btn-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .btn {
+            background: rgba(28, 135, 193, 0.2);
+            border: 2px solid var(--cyber-blue);
+            color: white;
+            padding: 15px 20px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            border-radius: 12px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+
+        .btn:hover {
+            background: var(--cyber-blue);
+            color: black;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px var(--cyber-blue);
+        }
+
+        /* منطقة عرض النصيحة */
+        #tip-display {
+            margin-top: 30px;
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+            min-height: 80px;
+            background: rgba(0, 0, 0, 0.7);
+            border-right: 5px solid var(--neon-green);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            display: none;
+            word-wrap: break-word;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        /* الحركات */
+        @keyframes popUp {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeInDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="bg-video">
+        <source src="matrix.mp4" type="video/mp4">
+    </video>
+
+    <div class="header-section">
+        <h1>IT CLUB - ركن النصائح</h1>
+        <p>اضغط على المجال لتلقي نصيحة تقنية</p>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn" onclick="getRandomTip('security')">الأمان الشخصي</button>
+        <button class="btn" onclick="getRandomTip('web')">تطوير الويب</button>
+        <button class="btn" onclick="getRandomTip('hardware')">صيانة الأجهزة</button>
+        <button class="btn" onclick="getRandomTip('owasp')">OWASP 2025</button>
+    </div>
+
+    <div id="tip-display"></div>
+
+    <audio id="pop-sound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+    <script>
+        const tipsData = {
+            security: [
+                "لا تشارك رمز التحقق (OTP) مع أي شخص مهما ادعى صفته.",
+                "فعل المصادقة الثنائية (2FA) في جميع حساباتك بلا استثناء.",
+                "استخدم مدير كلمات مرور (Password Manager) لحفظ كلماتك المعقدة."
+            ],
+            web: [
+                "استخدم ملفات .env لحماية بيانات الـ API Keys الخاصة بك.",
+                "اجعل موقعك متوافقاً مع الهواتف (Responsive) منذ بداية التصميم.",
+                "قم بتحسين صور الموقع لزيادة سرعة التحميل."
+            ],
+            hardware: [
+                "نظف مراوح جهازك كل 6 أشهر لتجنب ارتفاع الحرارة.",
+                "استخدم SSD بدلاً من HDD للحصول على سرعة تشغيل فائقة.",
+                "لا تترك البطارية متصلة بالشاحن 24/7 للحفاظ على عمرها."
+            ],
+            owasp: [
+                "A01: تأكد من فحص صلاحيات الوصول في كل جزء من النظام.",
+                "A05: استخدم الاستعلامات المجهزة لمنع ثغرات الحقن (Injection).",
+                "A09: راقب سجلات النظام باستمرار لاكتشاف أي اختراق مبكر."
+            ]
+        };
+
+        function getRandomTip(category) {
+            const sound = document.getElementById('pop-sound');
+            sound.currentTime = 0;
+            sound.play().catch(() => {});
+
+            const categoryTips = tipsData[category];
+            const randomIndex = Math.floor(Math.random() * categoryTips.length);
+            const tip = categoryTips[randomIndex];
+
+            const display = document.getElementById('tip-display');
+            display.style.display = 'block';
+            display.innerHTML = `<span style="color: #39ff14;">root@it-club:~# </span> ${tip}`;
+            
+            display.style.animation = 'none';
+            display.offsetHeight; 
+            display.style.animation = null;
+        }
+
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('pop-sound').play().catch(() => {});
+            }, 500);
+        };
+    </script>
+</body>
+</html>
