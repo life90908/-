@@ -17,13 +17,11 @@
         
         body {
             font-family: 'Fira Code', 'Cairo', monospace;
-            /* تغيير الارتفاع ليسمح بالتمرير في الشاشات الصغيرة */
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            /* منع الارتجاج الأفقي والسماح بالتمرير العمودي */
             overflow-x: hidden;
             overflow-y: auto;
             background-color: var(--dark-bg);
@@ -32,13 +30,12 @@
             padding: 20px;
         }
 
-        /* الفيديو كخلفية ثابتة */
         #bg-video {
             position: fixed;
             right: 0; bottom: 0;
             min-width: 100%; min-height: 100%;
             z-index: -1;
-            filter: brightness(0.4); /* تقليل الإضاءة لبروز النصوص */
+            filter: brightness(0.4);
             object-fit: cover;
         }
 
@@ -56,7 +53,6 @@
 
         p { margin-bottom: 20px; opacity: 0.8; font-size: 1rem; }
 
-        /* حاوية الأزرار - عمود واحد للجوال وعمودين للشاشات الكبيرة */
         .btn-container {
             display: grid;
             grid-template-columns: 1fr;
@@ -93,7 +89,6 @@
             box-shadow: 0 0 15px var(--cyber-blue);
         }
 
-        /* منطقة عرض النصيحة */
         #tip-display {
             margin-top: 30px;
             padding: 20px;
@@ -110,7 +105,6 @@
             animation: slideIn 0.5s ease-out;
         }
 
-        /* الحركات */
         @keyframes popUp {
             0% { transform: scale(0.8); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
